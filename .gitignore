@@ -1,0 +1,44 @@
+# ---- Python build artifacts ----
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+build/
+dist/
+*.egg-info/
+
+# ---- Virtual environments ----
+.venv/
+venv/
+
+# ---- Editor / OS cruft ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- Application logs (generated at runtime in Main/) ----
+*.log
+main.log
+debug.log
+
+# ---- Patient data & run outputs -------------------------------
+# The app writes per-case output to Deployment/XML/<case_id>/ and
+# creates the directory itself via os.makedirs(..., exist_ok=True).
+# These outputs are patient-derived (EDF, scoredata XML, prediction
+# pickles) and must never be committed.
+Deployment/XML/*
+!Deployment/XML/.gitkeep
+
+# Superseded batch output location (batch_run.py now writes results
+# back into each input patient folder).
+Deployment/Main/batch_results/
+
+# Patient data file types, wherever they appear
+*.edf
+*.pkl
+*_Import.scoredata.xml
+autoscore.xml
+predictions_no_post.*
+summary_export_pred.txt

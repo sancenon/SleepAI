@@ -1,0 +1,10 @@
+# Normalise every text file to LF in the repository and on checkout, so the
+# codebase stays consistent regardless of the contributor's operating system.
+* text=auto eol=lf
+
+# ---- Binary model artefacts -----------------------------------------------
+# Git would detect these as binary on its own, but declaring it is explicit and
+# protects them if `text=auto` detection is ever changed.
+*.keras binary
+*.pb    binary
+Deployment/models/ssmodeltwo/variables/** binary
